@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Tab Guardian</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- ── Header ─────────────────────────────────────── -->
+    <header class="header">
+      <span class="header-icon">🎯</span>
+      <div>
+        <h1 class="header-title">Focus Tab Guardian</h1>
+        <p class="header-sub">Stay on track</p>
+      </div>
+    </header>
+
+    <!-- ── Focus Mode Toggle ──────────────────────────── -->
+    <section class="section toggle-section">
+      <div class="toggle-row">
+        <div>
+          <p class="toggle-label">Focus Mode</p>
+          <p class="toggle-sublabel" id="focus-status">Disabled</p>
+        </div>
+        <label class="switch" aria-label="Toggle focus mode">
+          <input type="checkbox" id="focus-toggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- ── Focus Tabs List ────────────────────────────── -->
+    <section class="section">
+      <p class="section-title">Focus Tabs</p>
+      <ul class="focus-list" id="focus-list" aria-label="Focus tabs list">
+        <!-- items injected by popup.js -->
+      </ul>
+      <div class="btn-group">
+        <button class="btn btn-primary" id="add-tab-btn" title="Add the current tab's domain to your focus list">
+          <span class="btn-icon">＋</span> Add Current Tab
+        </button>
+        <button class="btn btn-danger" id="remove-tab-btn" title="Remove the current tab's domain from your focus list">
+          <span class="btn-icon">✕</span> Remove
+        </button>
+      </div>
+    </section>
+
+    <!-- ── Timer Setting ──────────────────────────────── -->
+    <section class="section">
+      <p class="section-title">Distraction Timer</p>
+      <div class="timer-row">
+        <label class="timer-label" for="timer-input">Alert after</label>
+        <div class="timer-input-group">
+          <input
+            type="number"
+            id="timer-input"
+            class="timer-input"
+            min="1"
+            max="120"
+            value="5"
+            aria-label="Minutes before distraction alert"
+          />
+          <span class="timer-unit">min</span>
+        </div>
+      </div>
+      <button class="btn btn-save" id="save-timer-btn">Save Timer</button>
+    </section>
+
+    <!-- ── Status / Feedback bar ──────────────────────── -->
+    <div class="status-bar" id="status-bar" role="status" aria-live="polite"></div>
+
+  </div><!-- .container -->
+
+  <script src="popup.js"></script>
+</body>
+</html>
